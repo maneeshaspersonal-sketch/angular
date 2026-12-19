@@ -1,0 +1,88 @@
+<header class="page-head">
+  <div>
+    <h1>Insights</h1>
+    <p class="sub">Calculated live from the board. Move a card and these charts follow.</p>
+  </div>
+</header>
+
+<dl class="kpis">
+  <div>
+    <dt>Completion</dt>
+    <dd>{{ stats().completion }}%</dd>
+  </div>
+  <div>
+    <dt>Tasks open</dt>
+    <dd>{{ stats().open }}</dd>
+  </div>
+  <div>
+    <dt>Points done</dt>
+    <dd>{{ stats().pointsDone }} <small>of {{ stats().pointsTotal }}</small></dd>
+  </div>
+  <div>
+    <dt>Points in last 14 days</dt>
+    <dd>{{ bars().total }}</dd>
+  </div>
+</dl>
+
+<div class="grid">
+  <section class="panel">
+    <h2>Where the work is</h2>
+    <div class="donut-wrap">
+      <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Tasks by status">
+        <circle cx="21" cy="21" r="15.9155" class="track" />
+        <g transform="rotate(-90 21 21)">
+          @for (s of slices(); track s.id) {
+            @if (s.count) {
+              <circle
+                cx="21" cy="21" r="15.9155" class="slice"
+                [style.stroke]="'var(--c-' + s.id + ')'"
+                [attr.stroke-dasharray]="s.pct + ' ' + (100 - s.pct)"
+                [attr.stroke-dashoffset]="-s.start"
+              />
+            }
+          }
+        </g>
+        <text x="21" y="22" text-anchor="middle" class="donut-num">{{ stats().total }}</text>
+        <text x="21" y="27" text-anchor="middle" class="donut-label">tasks</text>
+      </svg>
+      <ul class="legend">
+        @for (s of slices(); track s.id) {
+          <li><i [style.background]="'var(--c-' + s.id + ')'"></i>{{ s.label }}<b>{{ s.count }}</b></li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Points per person</h2>
+    <ul class="load">
+      @for (row of workload(); track row.name) {
+        <li>
+          <span class="name">{{ row.name }}</span>
+          <span class="bar" role="img" [attr.aria-label]="row.open + ' open, ' + row.done + ' done'">
+            <span class="done" [style.width.%]="row.donePct"></span>
+            <span class="open" [style.width.%]="row.openPct"></span>
+          </span>
+          <span class="num">{{ row.open + row.done }}</span>
+        </li>
+      }
+    </ul>
+    <p class="note">Green is finished work, blue is still open.</p>
+  </section>
+
+  <section class="panel wide">
+    <h2>Points finished per day</h2>
+    <svg class="chart" [attr.viewBox]="'0 0 ' + chart.width + ' ' + chart.height" role="img" aria-label="Story points completed per day over the last 14 days">
+      @for (g of bars().grid; track g.y) {
+        <line [attr.x1]="chart.left" [attr.x2]="chart.width - 6" [attr.y1]="g.y" [attr.y2]="g.y" class="grid-line" />
+        <text [attr.x]="chart.left - 6" [attr.y]="g.y + 4" text-anchor="end" class="axis">{{ g.label }}</text>
+      }
+      @for (b of bars().items; track b.key) {
+        <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="2" class="bar-rect">
+          <title>{{ b.points }} points on day {{ b.label }}</title>
+        </rect>
+        <text [attr.x]="b.cx" [attr.y]="chart.height - 8" text-anchor="middle" class="axis">{{ b.label }}</text>
+      }
+    </svg>
+  </section>
+</div>

@@ -1,0 +1,23 @@
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" routerLink="/board" aria-label="Sprintboard home">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <rect x="2" y="3" width="5" height="18" rx="1.5" />
+        <rect x="9.5" y="3" width="5" height="12" rx="1.5" />
+        <rect x="17" y="3" width="5" height="7" rx="1.5" />
+      </svg>
+      <span>Sprintboard</span>
+    </a>
+
+    <nav aria-label="Main">
+      <a routerLink="/board" routerLinkActive="active">Board</a>
+      <a routerLink="/insights" routerLinkActive="active">Insights</a>
+    </nav>
+
+    <button type="button" class="reset" (click)="resetDemo()">Reset demo data</button>
+  </aside>
+
+  <main class="stage">
+    <router-outlet />
+  </main>
+</div>

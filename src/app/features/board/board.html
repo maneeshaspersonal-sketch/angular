@@ -1,0 +1,87 @@
+<header class="page-head">
+  <div>
+    <h1>Sprint board</h1>
+    <p class="sub">Drag cards between columns. Everything saves in your browser.</p>
+  </div>
+  <button type="button" class="btn primary" (click)="editing.set('new')">New task</button>
+</header>
+
+<div class="toolbar">
+  <label class="search">
+    <span class="visually-hidden">Search tasks</span>
+    <input type="search" placeholder="Search by title, tag or person" [value]="store.query()" (input)="onSearch($event)" />
+  </label>
+  <div class="seg" role="group" aria-label="Filter by priority">
+    @for (p of priorityFilters; track p.value) {
+      <button type="button" [attr.aria-pressed]="store.priorityFilter() === p.value" (click)="store.priorityFilter.set(p.value)">
+        {{ p.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="board" cdkDropListGroup>
+  @for (col of columns(); track col.id) {
+    <section class="column" [attr.aria-labelledby]="'col-' + col.id">
+      <header>
+        <h2 [id]="'col-' + col.id">{{ col.label }}</h2>
+        <span class="count">{{ col.count }}</span>
+      </header>
+
+      @if (col.wip !== null) {
+        <div class="gauge" [class.over]="col.over">
+          <span class="ticks" aria-hidden="true">
+            @for (filled of col.ticks; track $index) {
+              <i [class.filled]="filled"></i>
+            }
+          </span>
+          <span class="gauge-text">
+            @if (col.over) {
+              Over the limit of {{ col.wip }}
+            } @else {
+              Limit {{ col.wip }}
+            }
+          </span>
+        </div>
+      } @else {
+        <p class="hint">{{ col.hint }}</p>
+      }
+
+      <div class="list" cdkDropList [cdkDropListData]="col.tasks" (cdkDropListDropped)="drop($event, col.id)">
+        @for (task of col.tasks; track task.id) {
+          <article class="card" cdkDrag [cdkDragData]="task" [attr.data-priority]="task.priority">
+            <button type="button" class="open" (click)="editing.set(task)">
+              {{ task.title }}
+              <span class="visually-hidden">, {{ task.priority }} priority</span>
+            </button>
+            @if (task.tags.length) {
+              <ul class="tags">
+                @for (tag of task.tags; track tag) {
+                  <li>{{ tag }}</li>
+                }
+              </ul>
+            }
+            <footer>
+              <span class="points">{{ task.points }} pts</span>
+              <span class="avatar" [style.--hue]="hue(task.assignee)" [attr.title]="task.assignee">
+                {{ task.assignee[0] }}
+                <span class="visually-hidden">{{ task.assignee }}</span>
+              </span>
+            </footer>
+          </article>
+        } @empty {
+          <p class="empty">Nothing here. Drop a card or clear the filters.</p>
+        }
+      </div>
+    </section>
+  }
+</div>
+
+@if (editing(); as current) {
+  <app-task-dialog
+    [task]="current === 'new' ? null : current"
+    (saved)="save($event)"
+    (deleted)="remove()"
+    (closed)="editing.set(null)"
+  />
+}

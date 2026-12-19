@@ -1,0 +1,70 @@
+<dialog #dlg aria-labelledby="dlg-title" (close)="closed.emit()" (click)="onBackdrop($event)">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h2 id="dlg-title">{{ task() ? 'Edit task' : 'New task' }}</h2>
+
+    <label class="field">
+      <span>Title</span>
+      <input formControlName="title" type="text" autocomplete="off" [attr.aria-invalid]="title.touched && title.invalid" />
+      @if (title.touched && title.invalid) {
+        <small class="error">Enter a title with 3 to 80 characters.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Description</span>
+      <textarea formControlName="description" rows="3"></textarea>
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span>Status</span>
+        <select formControlName="status">
+          @for (c of columns; track c.id) {
+            <option [value]="c.id">{{ c.label }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>Priority</span>
+        <select formControlName="priority">
+          @for (p of priorities; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="field">
+        <span>Story points</span>
+        <select formControlName="points">
+          @for (p of pointValues; track p) {
+            <option [ngValue]="p">{{ p }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>Assignee</span>
+        <select formControlName="assignee">
+          @for (a of assignees; track a) {
+            <option [value]="a">{{ a }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Tags (comma separated, up to 4)</span>
+      <input formControlName="tags" type="text" autocomplete="off" />
+    </label>
+
+    <div class="actions">
+      @if (task()) {
+        <button type="button" class="btn danger" (click)="deleted.emit()">Delete task</button>
+      }
+      <span class="spacer"></span>
+      <button type="button" class="btn" (click)="close()">Cancel</button>
+      <button type="submit" class="btn primary">Save task</button>
+    </div>
+  </form>
+</dialog>

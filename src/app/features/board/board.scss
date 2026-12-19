@@ -1,0 +1,226 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.search input {
+  width: min(320px, 100%);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+
+  button {
+    padding: 0.5rem 0.85rem;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: transparent;
+    cursor: pointer;
+
+    &:last-child {
+      border-right: 0;
+    }
+    &[aria-pressed='true'] {
+      background: var(--ink);
+      color: #fff;
+    }
+  }
+}
+
+/* The canvas is graph paper: the board is a working sheet, not a dashboard. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(230px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: #f8f9fc;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--slate);
+  }
+  h2 {
+    font-size: 1.05rem;
+  }
+  &:nth-child(2) > header {
+    border-color: var(--c-doing);
+  }
+  &:nth-child(3) > header {
+    border-color: var(--c-review);
+  }
+  &:nth-child(4) > header {
+    border-color: var(--c-done);
+  }
+}
+
+.count {
+  min-width: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.hint,
+.gauge {
+  margin: 0.4rem 0 0.6rem;
+  min-height: 1.4rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .ticks {
+    display: inline-flex;
+    gap: 3px;
+  }
+  i {
+    width: 16px;
+    height: 8px;
+    border: 1px solid var(--ink-soft);
+    border-radius: 2px;
+    &.filled {
+      background: var(--ink-soft);
+    }
+  }
+  &.over {
+    color: var(--rose);
+    font-weight: 600;
+    i {
+      border-color: var(--rose);
+      &.filled {
+        background: var(--rose);
+      }
+    }
+  }
+}
+
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 120px;
+}
+
+.card {
+  position: relative;
+  padding: 0.7rem 0.8rem 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: grab;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px auto -1px -1px;
+    width: 5px;
+    border-radius: 8px 0 0 8px;
+    background: var(--slate);
+  }
+  &[data-priority='high']::before {
+    background: var(--rose);
+  }
+  &[data-priority='medium']::before {
+    background: var(--amber);
+  }
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  cursor: inherit;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0 0.45rem;
+    border-radius: 4px;
+    background: #e6eaf5;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+}
+
+.card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+}
+
+.points {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: hsl(var(--hue) 55% 88%);
+  color: hsl(var(--hue) 55% 25%);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  padding: 1rem 0.5rem;
+  border: 1px dashed var(--slate);
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-align: center;
+}

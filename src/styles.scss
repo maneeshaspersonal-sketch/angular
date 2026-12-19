@@ -1,0 +1,130 @@
+:root {
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --ink: #111c36;
+  --ink-soft: #55607b;
+  --line: #d3dae8;
+  --cobalt: #2f4bff;
+  --cobalt-soft: #8fa0ff;
+  --mint: #0f9d73;
+  --amber: #e6a117;
+  --rose: #d3405a;
+  --slate: #8793af;
+
+  --c-backlog: var(--slate);
+  --c-doing: var(--cobalt);
+  --c-review: var(--amber);
+  --c-done: var(--mint);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.15;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  h1 {
+    font-size: 2rem;
+  }
+  .sub {
+    margin: 0.25rem 0 0;
+    color: var(--ink-soft);
+  }
+}
+
+.btn {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--ink-soft);
+  }
+  &.primary {
+    border-color: var(--cobalt);
+    background: var(--cobalt);
+    color: #fff;
+    &:hover {
+      background: #1f38e0;
+    }
+  }
+  &.danger {
+    color: var(--rose);
+    border-color: transparent;
+    background: transparent;
+    &:hover {
+      background: #fbe9ed;
+    }
+  }
+}
+
+/* Drag preview is appended to <body>, so its look lives here. */
+.cdk-drag-preview {
+  box-shadow: 0 14px 30px rgb(17 28 54 / 28%);
+  border-radius: 8px;
+  transform: rotate(1.5deg);
+}
+.cdk-drag-placeholder {
+  opacity: 0.25;
+}
+.cdk-drag-animating {
+  transition: transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-drag-animating {
+    transition: none;
+  }
+}

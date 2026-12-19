@@ -1,0 +1,66 @@
+dialog {
+  width: min(520px, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+
+  &::backdrop {
+    background: rgb(17 28 54 / 55%);
+  }
+}
+
+form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 500;
+
+  input,
+  select,
+  textarea {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    font-weight: 400;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--rose);
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.error {
+  color: var(--rose);
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+
+  .spacer {
+    flex: 1;
+  }
+}
